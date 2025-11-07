@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Lost MC — LowPixel</title>
+  <meta name="description" content="The Lost MC — apresentação oficial. Design clean em preto, cinza e branco, textura couro/metálico." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+
+    :root{
+      --bg:#050505;
+      --white:#f7f7f7;
+      --muted:#bfbfbf;
+      --panel:rgba(255,255,255,0.03);
+      --line: rgba(255,255,255,0.10);
+      --node-bg: rgba(255,255,255,0.02);
+      --node-border: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{
+      height:100%;
+      font-family:'Oswald',sans-serif;
+      background:var(--bg);
+      color:var(--white);
+      scroll-behavior:smooth;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Intro - Hero */
+    .hero-viewport{
+      position:relative;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:url('wallpeper.png') center/cover fixed no-repeat;
+      filter:grayscale(100%) brightness(0.16);
+    }
+    .hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,0.65),rgba(0,0,0,0.78));
+    }
+
+    .logo-center{
+      position:relative;z-index:3;text-align:center;
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+    }
+    .logo-img{
+      width:320px;height:320px;
+      background:url('thelost.png') center/contain no-repeat;
+      filter:grayscale(100%) contrast(1.1);
+    }
+    .title{
+      font-size:28px;letter-spacing:5px;text-transform:uppercase;color:var(--white);
+    }
+
+    .lightbar{
+      position:absolute;left:-30%;top:40%;
+      width:60%;height:140px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);
+      transform:skewX(-12deg);
+      filter:blur(22px);
+      opacity:0.9;
+      animation:lightMove 3.8s linear infinite;
+    }
+    @keyframes lightMove{0%{left:-30%}50%{left:40%}100%{left:120%}}
+
+    main{max-width:1100px;margin:40px auto;padding:0 20px;z-index:5;position:relative;}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      padding:30px;border-radius:14px;margin-bottom:30px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 18px 60px rgba(0,0,0,0.7);
+    }
+
+    h2{font-size:20px;letter-spacing:3px;color:var(--white);margin-bottom:14px;text-transform:uppercase;text-align:center;}
+    p,li{color:var(--muted);line-height:1.6;font-size:15px;}
+
+    /* ===== Hierarchy tree (custom) ===== */
+    .tree-wrap{display:flex;justify-content:center;align-items:flex-start;padding:24px 10px}
+    .tree{
+      position:relative;
+      width:100%;
+      max-width:920px;
+      padding:20px 0;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+
+    .level{display:flex;justify-content:center;gap:20px;align-items:flex-start;padding:0 10px}
+    .node{
+      min-width:220px;
+      max-width:260px;
+      background:var(--node-bg);
+      border:1px solid var(--node-border);
+      padding:12px 14px;
+      border-radius:10px;
+      text-align:center;
+      color:var(--white);
+      position:relative;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .node h4{font-size:15px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+    .node p{font-size:13px;color:var(--muted);margin:0}
+    .node::after{
+      content:'';position:absolute;left:50%;transform:translateX(-50%);top:100%;width:2px;height:26px;background:var(--line);
+    }
+    .node.leaf::after{display:none}
+    .connector-row{display:flex;justify-content:center;position:relative;margin-bottom:-6px;align-items:flex-start;gap:20px;}
+    .connector-row::before{
+      content:'';position:absolute;height:2px;background:var(--line);left:10%;right:10%;top:12px;z-index:1;opacity:0.95;
+    }
+    .connector-tee{position:relative;width:1px;height:14px;background:transparent;display:flex;justify-content:center;align-items:flex-start;}
+    .connector-tee::after{content:'';position:absolute;top:0;width:2px;height:14px;background:var(--line);}
+
+    .level.level-1{margin-bottom:6px}
+    .level.level-2{margin-bottom:6px}
+    .level.level-3{margin-bottom:6px}
+    .level.level-4{margin-top:6px}
+
+    @media(max-width:880px){.node{min-width:180px}.connector-row::before{left:6%;right:6%}}
+    @media(max-width:560px){.level{flex-direction:column;gap:18px}.connector-row{display:none}.node::after{display:none}}
+
+    .node:hover{transform:translateY(-4px);transition:all .18s ease}
+    .separator{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);margin:30px 0;}
+    footer{color:var(--muted);text-align:center;padding:26px;font-size:13px;margin-top:18px;}
+
+    .music-btn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      color:var(--white);
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:14px;
+      letter-spacing:1px;
+      backdrop-filter:blur(8px);
+      transition:all .2s ease;
+      z-index:999;
+    }
+    .music-btn:hover{
+      background:rgba(255,255,255,0.16);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero-viewport">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="logo-center">
+      <div class="logo-img" aria-hidden="true"></div>
+      <div class="title">THE LOST MC</div>
+    </div>
+    <div class="lightbar" aria-hidden="true"></div>
+
+    <!-- Música automática -->
+    <audio id="bgAudio" loop preload="auto">
+      <source src="highway.mp3" type="audio/mpeg">
+    </audio>
+  </header>
+
+  <main>
+    <section class="card" id="sobre">
+      <h2>HISTÓRIA DO THE LOST M.C.</h2>
+      <p>Forjado nas estradas de <strong>Dillimore, Red County</strong>, o 
+        <strong>The Lost M.C.</strong> é mais do que um clube — é uma irmandade.  
+        Nascemos do aço, do ronco dos motores e da vontade de viver livres.
+      </p>
+      <p>Sob o comando de <strong>Apollo</strong>, um líder ousado e imprevisível, o clube conquistou respeito e território.  
+        Mesmo quando o destino tentou nos quebrar, a lealdade manteve a chama acesa.
+      </p>
+      <p>Hoje, somos mais de <strong>25 irmãos</strong> prontos para qualquer missão.  
+        Na estrada ou no caos, seguimos um só lema:
+        <strong><br><em>Lealdade acima de tudo. Liberdade em duas rodas.</em></strong>
+      </p>
+    </section>
+
+    <div class="separator"></div>
+
+    <section class="card" id="hierarquia">
+      <h2>Hierarquia</h2>
+      <div class="tree-wrap">
+        <div class="tree" role="tree">
+          <div class="level level-1">
+            <div class="node"><h4>Presidente</h4><p>Líder máximo do clube.</p></div>
+          </div>
+          <div class="level level-2">
+            <div class="node"><h4>Vice-Presidente</h4><p>Braço direito e substituto direto do presidente.</p></div>
+          </div>
+          <div class="level level-3">
+            <div class="node"><h4>Capitão da Estrada</h4><p>Coordena comboios e rotas.</p></div>
+            <div class="node"><h4>Sargento de Armas</h4><p>Responsável pela disciplina e segurança.</p></div>
+          </div>
+          <div class="level level-4">
+            <div class="node leaf"><h4>Sentinela de Ferro</h4><p>Guarda tático e executor de campo.</p></div>
+            <div class="node leaf"><h4>Executor</h4><p>Atua em missões de ação direta.</p></div>
+          </div>
+          <div class="level level-5">
+            <div class="node"><h4>Oficial de Estrada</h4><p>Organiza formações e cuida dos membros.</p></div>
+          </div>
+          <div class="level level-6">
+            <div class="node leaf"><h4>Veterano</h4><p>Membros.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section class="card" id="presidente">
+      <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:stretch;justify-content:center;">
+        <div style="width:380px;display:flex;align-items:center;justify-content:center;">
+          <div style="width:100%;height:420px;border-radius:10px;
+          background:linear-gradient(180deg,#0b0b0b,#0d0d0d);
+          border:1px solid rgba(255,255,255,0.05);
+          display:flex;align-items:center;justify-content:center;overflow:hidden;
+          box-shadow:0 18px 50px rgba(0,0,0,0.6);">
+            <img src="presidente.png" alt="Foto do Presidente"
+            style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:300px;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;text-align:center;padding:40px 20px;">
+          <div style="font-size:22px;letter-spacing:3px;text-transform:uppercase;
+          color:var(--white);margin-bottom:14px;">Presidente</div>
+          <div style="font-size:72px;letter-spacing:4px;font-weight:800;
+          color:var(--white);text-shadow:0 0 18px rgba(255,255,255,0.15);margin-bottom:28px;">APOLLO</div>
+          <div style="width:220px;height:220px;background:url('thelost.png') center/contain no-repeat;
+          filter:grayscale(100%) contrast(1.1);opacity:0.9;margin-bottom:22px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section class="card" id="juramento">
+      <h2>Juramento</h2>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;margin-top:20px;">
+        <div style="flex:1;min-width:280px;display:flex;align-items:center;justify-content:center;">
+          <div style="width:220px;height:220px;background:url('thelost.png') center/contain no-repeat;
+          filter:grayscale(100%) contrast(1.1);opacity:0.9;"></div>
+        </div>
+        <div style="flex:2;min-width:320px;">
+          <p style="font-size:15px;color:var(--muted);line-height:1.7;">
+            Diante dos irmãos da estrada, juro viver e morrer pela lealdade e pela liberdade.  
+            Jamais deixarei um Lost para trás, nem trairei o emblema que carrego no peito.  
+            Onde o vento soprar e o asfalto chamar, lá estaremos — juntos, como um só motor.
+          </p>
+          <p style="font-size:15px;color:var(--muted);margin-top:10px;">
+            <em>“Lealdade acima de tudo. Liberdade em duas rodas.”</em>
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;border-radius:12px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);box-shadow:0 14px 40px rgba(0,0,0,0.7);">
+        <img src="Foto_QG.png" alt="Base do The Lost M.C."
+        style="width:100%;display:block;object-fit:cover;filter:contrast(1.05) brightness(0.95);">
+      </div>
+    </section>
+
+  <footer style="
+    margin-top:60px;
+    padding:40px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+    border-top:1px solid rgba(255,255,255,0.04);
+    text-align:center;
+    font-weight:700;
+    color:var(--white);
+    box-shadow:0 -10px 40px rgba(0,0,0,0.7);
+  ">
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+      <div style="width:120px;height:120px;background:url('thelost.png') center/contain no-repeat;filter:grayscale(100%) contrast(1.1);opacity:0.9;"></div>
+      <div>
+        <div style="font-size:18px;color:var(--muted);margin-bottom:10px;">MOTOCLUB</div>
+        <div style="font-size:36px;letter-spacing:8px;color:var(--white);text-shadow:0 0 20px rgba(255,255,255,0.15);animation:shine 4s linear infinite;">THE LOST MC</div>
+      </div>
+      <div style="width:120px;height:120px;background:url('low.png') center/contain no-repeat;filter:grayscale(100%) contrast(1.1);opacity:0.9;"></div>
+    </div>
+  </footer>
+
+  <button class="music-btn" id="toggleMusic">🔊 Tocando</button>
+
+  <script>
+    const audio = document.getElementById('bgAudio');
+    const btn = document.getElementById('toggleMusic');
+    let muted = false;
+
+    window.addEventListener('load', () => {
+      audio.volume = 0.4;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // tentativa alternativa caso autoplay bloqueie
+          const playOnClick = () => {
+            audio.play();
+            document.removeEventListener('click', playOnClick);
+          };
+          document.addEventListener('click', playOnClick);
+        });
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      if (muted) {
+        audio.muted = false;
+        btn.textContent = '🔊 Tocando';
+        muted = false;
+      } else {
+        audio.muted = true;
+        btn.textContent = '🔇 Silenciado';
+        muted = true;
+      }
+    });
+  </script>
+</body>
+</html>
